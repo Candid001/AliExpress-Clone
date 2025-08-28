@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>AliExpress Clone</title>
+    <style>
+        .notif{
+            display: none;
+            text-align: center;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- The header container -->
+    <header>
+        <div id = "notification" class = "notif">
+        
+        </div>
+        <div class="top-bar">
+            <div class="container1">
+                <img src="AliExpress_Logo-removebg-preview.png" alt="Logo" class="logo">
+                
+                <div class="search-container">
+                    <input type="search" name="search" id="searchInput" placeholder="wigs on clearance sale" class="input1">
+                    <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-icons">
+                    <div class="icon-container">
+                        <img src="downloadapp.png" alt="App" class="icon">
+                        <span>App</span>
+                    </div>
+                    <div class="icon-container">
+                        <img src="newnigerianflag.png" alt="Nigerian Flag" class="icon">
+                        <span>Nigeria</span>
+                    </div>
+                    <div class="icon-container">
+                        <img src="profileicon.png" alt="Profile" class="icon">
+                        <span>Sign In</span>
+                    </div>
+                    <div class="icon-container cart-icon">
+                        <a href="cart.html"><img src="addtocart.png" alt="Cart" class="icon"></a>
+                        <span class="cart-count" id = "cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cart-dropdown" id="cartDropdown">
+                <h3>Your Cart</h3>
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be dynamically inserted here -->
+                </div>
+                <div class="cart-total">
+                    <strong>Total: $<span id="cartTotal">0</span></strong>
+                </div>
+                <button class="checkout-btn">Checkout</button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="container2">
+                <div class="category">
+                    <img src="category.png" alt="Category" class="category-icon">
+                    <p>All Categories</p>
+                    <img src="dropdown.png" alt="Drop Down" class="arrow-down">
+                </div>
+
+                <a href=""><p class="red">Bundle deals</p></a>
+                <a href=""><p>Choice</p></a>
+                <a href=""><p>SuperDeals</p></a>
+                <a href=""><p>AliExpress Business</p></a>
+                <a href=""><p>Home & Garden</p></a>
+                <a href=""><p>More</p></a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <!-- Deals Section -->
+        <section class="section-title">
+            <h1>Today's deals</h1>
+        </section>
+
+        <section class="deals-container">
+            <!-- Deal items will be dynamically inserted here -->
+        </section> 
+
+
+        <!-- Products Section -->
+        <section class="section-title">
+            <h1>More deals</h1>
+        </section>
+
+        <section class="products-grid" id="products-grid"></section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 AliExpress Clone By Dev Basit. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

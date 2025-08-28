@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .img-class{
+            height: 120px;
+            width: 200px;
+        }
+        #cart-Items{
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <div id="cart-Items">
+    </div>
+    <div id="cart-total">
+        Final Total: N0
+    </div>
+    <script>
+        function renderProducts(){
+            const cartItems = JSON.parse(localStorage.getItem('cartItems')) || []
+            const cartContainer = document.getElementById("cart-Items")
+            const cartTotal = document.getElementById("cart-total")
+            if (cartItems.length < 1){
+                cartContainer.innerHTML = `<p>Your Cart is Empty </p>`
+                return;
+            }
+            cartContainer.innerHTML = ""
+            let total = 0;
+            cartItems.forEach(item =>{
+                total += item.totalPrice;
+                itemsHTML = `
+                <div class = "item-details">
+                    <img src = ${item.img} class = "img-class"/>
+                    <p>Price: ${item.price} </p>
+                    <p>Name: ${item.name} </p>
+                    <button onclick = "updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                    <span>Quantity: ${item.quantity} </span>
+                    <button onclick = "updateQuantity(${item.id}, ${item.quantity + 1})">+ </button>
+                    <button onclick = "removeItem(${item.id})"> Remove </button>
+                    <p>Total Price:N${item.totalPrice}</p> 
+                </div>`
+                cartContainer.innerHTML += itemsHTML
+            })
+            cartTotal.innerHTML = `Final Total N${total}`
+        }
+        function updateQuantity(productId, newQuantity){
+            if(newQuantity < 1){
+                removeItem(productId)
+                return;
+            }
+            const cartItems = JSON.parse(localStorage.getItem('cartItems')) || []
+            const item = cartItems.find(item => item.id === productId)
+            if(item){
+                item.quantity = newQuantity;
+                item.totalPrice = item.quantity * item.price
+                localStorage.setItem('cartItems',JSON.stringify(cartItems))
+                renderProducts()
+            }
+
+        }
+        function removeItem(product_id){
+            const cartItems = JSON.parse(localStorage.getItem('cartItems')) || []
+            const cartupdated = cartItems.filter(item => item.id !== product_id)
+            localStorage.setItem('cartItems', JSON.stringify(cartupdated))
+            renderProducts()
+
+        }
+        document.addEventListener('DOMContentLoaded', function(){
+            renderProducts();
+        })
+    </script>
+</body>
+</html>
